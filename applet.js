@@ -942,20 +942,23 @@ ClassicMenuApplet.prototype = {
         add(_("Switch User"), "system-switch-user", () =>
             Util.spawnCommandLine("dm-tool switch-to-greeter")
         );
-        add(_("Log Out"), "system-log-out", () => this._logout());
+        add(_("Log Out"), "system-log-out", () => 
+            Util.spawnCommandLine(
+                "cinnamon-session-quit --logout --no-prompt")
+        );
 
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         add(_("Restart"), "system-reboot", () =>
-            Util.spawnCommandLine("cinnamon-session-quit --reboot")
+            Util.spawnCommandLine("systemctl reboot")
         );
         add(_("Shut Down"), "system-shutdown", () =>
-            Util.spawnCommandLine("cinnamon-session-quit --power-off")
+            Util.spawnCommandLine("systemctl power-off --no-wall")
         );
 
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        add(_("Help and Support"), "help-browser", () =>
+        add(_("Help"), "help-browser", () =>
             Util.spawnCommandLine("yelp")
         );
         add(_("About Cinnamon"), "help-about", () =>
