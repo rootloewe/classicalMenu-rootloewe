@@ -423,8 +423,11 @@ ClassicMenuApplet.prototype = {
         menu.addActor(layout);
 
         menu.connect("open-state-changed", (popupMenu, isOpen) => {
-            if (isOpen && this._categories.length > 0) {
-                this._activateCategory(this._categories[0]);
+            if (isOpen) {
+                this._loadCategories();
+                if (this._categories.length > 0) {
+                    this._activateCategory(this._categories[0]);
+                }
             }
         });
 
@@ -439,6 +442,10 @@ ClassicMenuApplet.prototype = {
                 CMenu.TreeFlags.SORT_DISPLAY_NAME
             );
             this._tree.load_sync();
+
+            this._tree.connect("changed", () => {
+                this._loadCategories();
+            });
 
             const iterator = this._tree.get_root_directory().iter();
             let itemType;
