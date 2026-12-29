@@ -28,14 +28,14 @@ function _(str) {
 }
 
 const DEFAULT_ORDER = ["applications", "favorites", "places", "system"];
-const MIN_APP_WIDTH = 160;
-const MIN_APP_HEIGHT = 160;
-const MENU_CHROME_WIDTH = 235;
+const MIN_APP_WIDTH = 80;
+const MIN_APP_HEIGHT = 70;
+const MENU_CHROME_WIDTH = 200;
 const MENU_CHROME_HEIGHT = 12;
-const CATEGORY_WIDTH = 150;
+const CATEGORY_WIDTH = 80;
 const ROW_HEIGHT = 28;
-const APP_WIDTH = 280;
-const APP_HEIGHT = 400;
+const APP_WIDTH = 180;
+const APP_HEIGHT = 200;
 const RECENT_LIMIT = 20;
 const CATEGORY_ICON_SIZE = 16;
 const APPLICATION_ICON_SIZE = 24;
@@ -297,9 +297,7 @@ ClassicMenuApplet.prototype = {
             "systemIconSize",
             this._rebuild.bind(this)
         );
-        this.settings.bind("menu-app-width", "menuAppWidth", null);
-        this.settings.bind("menu-app-height", "menuAppHeight", null);
-
+        this.settings.bind("category-width", "categoryWidth", null);
 
         this.actor.set_style("background-color: transparent;");
         this._rebuild();
@@ -465,6 +463,7 @@ ClassicMenuApplet.prototype = {
     
         const appWidth = this.menuAppWidth || APP_WIDTH;
         const appHeight = this.menuAppHeight || APP_HEIGHT;
+        const categoryWidth = this.categoryWidth || CATEGORY_WIDTH;
     
         this._categoryBox = new St.BoxLayout({
             vertical: true,
@@ -480,7 +479,7 @@ ClassicMenuApplet.prototype = {
             St.PolicyType.NEVER,
             St.PolicyType.NEVER
         );
-        this._categoryScroll.set_size(CATEGORY_WIDTH, appHeight);
+        this._categoryScroll.set_size(categoryWidth, appHeight);
         this._categoryScroll.add_actor(this._categoryBox);
     
         this._applicationScroll = new St.ScrollView({
@@ -528,7 +527,9 @@ ClassicMenuApplet.prototype = {
                 if (this._searchEntry) {
                     this._searchEntry.set_text("");
                 }
+    
                 this._loadCategories();
+    
                 if (this._categories.length > 0) {
                     this._activateCategory(this._categories[0]);
                 }
@@ -536,6 +537,7 @@ ClassicMenuApplet.prototype = {
         });
     
         this._loadCategories();
+    
         global.log(
             UUID + " search: show=" + this.showSearchBar +
             " placement=" + this.searchBarPlacement
@@ -677,7 +679,7 @@ ClassicMenuApplet.prototype = {
             return new St.Icon({
                 icon_name: category.iconName,
                 icon_type: St.IconType.SYMBOLIC,
-                icon_size: CATEGORY_ICON_SIZE
+                icon_size: this.categoryIconSize || CATEGORY_ICON_SIZE
             });
         }
 
@@ -689,14 +691,14 @@ ClassicMenuApplet.prototype = {
             return new St.Icon({
                 gicon: gicon,
                 icon_type: St.IconType.FULLCOLOR,
-                icon_size: CATEGORY_ICON_SIZE
+                icon_size: this.categoryIconSize || CATEGORY_ICON_SIZE
             });
         }
 
         return new St.Icon({
             icon_name: "folder",
             icon_type: St.IconType.FULLCOLOR,
-            icon_size: CATEGORY_ICON_SIZE
+            icon_size: this.categoryIconSize || CATEGORY_ICON_SIZE
         });
     },
 
@@ -837,11 +839,11 @@ ClassicMenuApplet.prototype = {
                 ? new St.Icon({
                     gicon: gicon,
                     icon_type: St.IconType.FULLCOLOR,
-                    icon_size: APPLICATION_ICON_SIZE
+                    icon_size: this.applicationIconSize || APPLICATION_ICON_SIZE
                 })
                 : new St.Icon({
                     icon_name: "application-x-executable",
-                    icon_size: APPLICATION_ICON_SIZE
+                    icon_size: this.applicationIconSize || APPLICATION_ICON_SIZE
                 });
 
             const row = this._makeRow(icon, info.get_name() || "");
@@ -1304,18 +1306,18 @@ ClassicMenuApplet.prototype = {
     _applyMenuSize: function (menu) {
         const appWidth = this.menuAppWidth || APP_WIDTH;
         const appHeight = this.menuAppHeight || APP_HEIGHT;
+        const categoryWidth = this.categoryWidth || CATEGORY_WIDTH;
         const chromeH = this._getChromeHeight();
     
         menu.actor.set_size(
-            appWidth + CATEGORY_WIDTH + MENU_CHROME_WIDTH,
+            appWidth + categoryWidth + MENU_CHROME_WIDTH,
             appHeight + chromeH
         );
     
-        this._categoryScroll.set_size(CATEGORY_WIDTH, appHeight);
+        this._categoryScroll.set_size(categoryWidth, appHeight);
         this._applicationScroll.set_size(appWidth, appHeight);
         this._applicationBox.set_width(appWidth - 12);
-    },  
-
+    },
 };
 
 function main(metadata, orientation, panelHeight, instanceId) {
