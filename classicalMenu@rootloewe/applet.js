@@ -147,7 +147,6 @@ ClassicMenuApplet.prototype = {
             panelHeight,
             instanceId
         );
-        
         this._addEditMenuContextItem();
         this.orientation = orientation;
         this.arrowSide = (orientation === St.Side.TOP)
@@ -297,8 +296,20 @@ ClassicMenuApplet.prototype = {
             "systemIconSize",
             this._rebuild.bind(this)
         );
-        this.settings.bind("category-width", "categoryWidth", null);
-
+        this.settings.bind(
+            "category-width",
+            "categoryWidth",
+            null
+        );
+        this.settings.bind(
+            "menu-app-width", 
+            "menuAppWidth", 
+            null);
+        this.settings.bind(
+            "menu-app-height", 
+            "menuAppHeight", 
+            null);
+        
         this.actor.set_style("background-color: transparent;");
         this._rebuild();
     },
@@ -447,6 +458,11 @@ ClassicMenuApplet.prototype = {
     },
     
     _buildApplications: function (menu) {
+        global.log(
+            UUID + " categoryWidth=" + this.categoryWidth +
+            " menuAppWidth=" + this.menuAppWidth +
+            " menuAppHeight=" + this.menuAppHeight
+        );
         this._categories = [];
         this._categoryRows = [];
         this._currentCategory = null;

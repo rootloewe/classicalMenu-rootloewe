@@ -156,6 +156,24 @@
         "units": "px",
         "description": "Width"
     },
+    "menu-app-width": {
+        "type": "spinbutton",
+        "default": 600,
+        "min": 120,
+        "max": 2000,
+        "step": 10,
+        "units": "px",
+        "description": "Application width"
+    },
+    "menu-app-height": {
+        "type": "spinbutton",
+        "default": 500,
+        "min": 120,
+        "max": 2000,
+        "step": 10,
+        "units": "px",
+        "description": "Application height"
+    }, 
     "show-applications": {
         "type": "switch",
         "default": true,
@@ -179,7 +197,7 @@
     "show-search-bar": {
         "type": "switch",
         "default": true,
-        "description": "Show search bar"
+        "description": "Search"
     },
     "search-bar-placement": {
         "type": "combobox",
@@ -285,7 +303,7 @@
     "show-custom-place": {
         "type": "switch",
         "default": false,
-        "description": "Custom place"
+        "description": "Custom command"
     },
     "custom-place-paths": {
         "type": "textview",
